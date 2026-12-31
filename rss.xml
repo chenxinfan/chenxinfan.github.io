@@ -1,18 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>大碗稀饭</title>
+    <atom:link href="https://chenxinfan.github.io/rss.xml" rel="self" type="application/rss+xml"></atom:link>
     <link>https://chenxinfan.github.io/</link>
     <description>分享技术心得和编程经验</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 28 Feb 2026 15:57:16 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 03:32:33 +0000</lastBuildDate>
     <item>
       <title>大碗稀饭</title>
-      <link>https://chenxinfan.github.io//2021/da-wan-xi-fan.html</link>
-      <description>这是我在大碗稀饭这个博客下的第一篇博文&#xA;&#xA;大碗稀饭为何而来&#xA;大一时，参加了学校的某次活动，也是那次活动，让我开�...</description>
+      <link>https://chenxinfan.github.io/2021/da-wan-xi-fan.html</link>
+      <guid>https://chenxinfan.github.io/2021/da-wan-xi-fan.html</guid>
+      <description>这是我在大碗稀饭这个博客下的第一篇博文&#xA;&#xA;大碗稀饭为何而来&#xA;大一时，参加了学校的某次活动，也是那次活动，让我开始想写博客，想要记录自己大学学习的历程，所以我就在CSDN上写自己的技术博客，当然了在CSDN上面写的文章也没什么技术含量，多是总结一些前辈留下的知识点。我记得CSDN上面有个访问量，当初我记得大一的时候我就在...</description>
       <pubDate>Mon, 14 Jun 2021 00:00:00 +0000</pubDate>
       <category>大碗稀饭</category>
-      <category>大碗稀饭</category>
+      <dc:creator>稀饭</dc:creator>
     </item>
   </channel>
 </rss>

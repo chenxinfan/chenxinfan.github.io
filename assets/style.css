@@ -1,10 +1,41 @@
+:root {
+    color-scheme: light;
+    --page: #f5f5d5;
+    --ink: #333;
+    --surface: white;
+    --code: #f8f9fa;
+    --muted: #595959;
+    --line: #b9b9af;
+    --link: #005d98;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --page: #202321;
+        --ink: #e8ebe4;
+        --surface: #2b302d;
+        --code: #292d2b;
+        --muted: #b5bfb7;
+        --line: #616c64;
+        --link: #97d3ff;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     line-height: 1.6;
     max-width: 700px;
     margin: 0 auto;
     padding: 20px;
-    background-color: #F5F5D5;
+    background-color: var(--page);
+    color: var(--ink);
 }
 
 .container {
@@ -29,16 +60,31 @@ body {
 }
 
 h1, h2, h3 {
-    color: #333;
+    color: var(--ink);
 }
 
 a {
-    color: #333;
+    color: var(--ink);
     text-decoration: none;
 }
 
 a:hover {
     text-decoration: none;
+}
+
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: 1rem;
+    z-index: 1;
+    padding: 0.4rem 0.8rem;
+    color: white;
+    background: #333;
+    transform: translateY(-120%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
 }
 
 .tag {
@@ -67,7 +113,7 @@ header {
     /*grid-column: 1 / -1;*/
 }
 
-header > span {
+header nav > span {
     margin: 5px;
     width: 20px;
     /* height: 30px; */
@@ -78,7 +124,7 @@ header > span {
 footer {
     text-align: center;
     margin-top: 40px;
-    color: #666;
+    color: var(--muted);
     grid-column: 1 / -1;
 }
 
@@ -88,8 +134,43 @@ footer {
     gap: 0;
 }
 
+.post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25em 1em;
+    color: var(--muted);
+    font-size: 0.9em;
+}
+
+.post-body {
+    overflow-wrap: anywhere;
+}
+
+.post-body a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.post-body img {
+    max-width: 100%;
+    height: auto;
+}
+
+.post-body table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+}
+
+.post-body th, .post-body td {
+    border: 1px solid var(--line);
+    padding: 0.35em 0.65em;
+}
+
 .post-preview {
-    /*background: white;*/
+    /*background: var(--surface);*/
     /*padding: 20px;*/
     /*margin-bottom: 20px;*/
     /*border-radius: 8px;*/
@@ -104,12 +185,12 @@ footer {
 }
 
 .description {
-    color: #666;
+    color: var(--muted);
     font-style: italic;
 }
 
 .sidebar {
-    background: white;
+    background: var(--surface);
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -140,7 +221,7 @@ footer {
 .back-link {
     margin-top: 30px;
     padding: 15px;
-    background: white;
+    background: var(--surface);
     border-radius: 8px;
     text-align: center;
 }
@@ -151,7 +232,7 @@ footer {
 
 /* 搜索功能样式 */
 .search-form {
-    background: white;
+    background: var(--surface);
     padding: 20px;
     border-radius: 8px;
     margin-bottom: 20px;
@@ -161,7 +242,7 @@ footer {
 .search-input {
     width: 70%;
     padding: 10px;
-    border: 2px solid #ddd;
+    border: 2px solid var(--line);
     border-radius: 4px;
     font-size: 16px;
 }
@@ -182,14 +263,14 @@ footer {
 }
 
 .search-results {
-    background: white;
+    background: var(--surface);
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .search-result {
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--line);
     padding: 15px 0;
 }
 
@@ -198,7 +279,7 @@ footer {
 }
 
 .result-meta {
-    color: #666;
+    color: var(--muted);
     font-size: 0.9em;
     margin: 5px 0;
 }
@@ -217,7 +298,7 @@ footer {
 
 .match-keyword {
     background: #ffc107;
-    color: #333;
+    color: #29230c;
     padding: 2px 6px;
     border-radius: 4px;
     font-size: 0.8em;
@@ -225,14 +306,14 @@ footer {
 }
 
 .result-excerpt {
-    color: #666;
+    color: var(--muted);
     margin-top: 10px;
 }
 
 .no-results {
     text-align: center;
     padding: 40px;
-    color: #666;
+    color: var(--muted);
 }
 
 /* 分页样式 */
@@ -246,20 +327,20 @@ footer {
 
 .pagination a, .pagination span {
     padding: 8px 12px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--line);
     border-radius: 4px;
     text-decoration: none;
-    color: #007acc;
+    color: var(--link);
 }
 
 .pagination a:hover {
-    background: #f5f5f5;
+    background: var(--surface);
 }
 
 .pagination .current {
-    background: #007acc;
+    background: #006bb3;
     color: white;
-    border-color: #007acc;
+    border-color: var(--link);
 }
 
 .pagination .disabled {
@@ -279,15 +360,15 @@ footer {
 
 /* 代码高亮 */
 pre {
-    background: #f8f9fa;
-    border: 1px solid #e9ecef;
+    background: var(--code);
+    border: 1px solid var(--line);
     border-radius: 4px;
     padding: 15px;
     overflow-x: auto;
 }
 
 code {
-    background: #f8f9fa;
+    background: var(--code);
     padding: 2px 4px;
     border-radius: 3px;
     font-family: 'Courier New', monospace;
@@ -320,15 +401,82 @@ pre code {
 
 .breadcrumb {
     font-size: 0.95em;
-    color: #888;
+    color: var(--muted);
     margin-bottom: 18px;
 }
 
 .breadcrumb a {
-    color: #333;
+    color: var(--ink);
     text-decoration: none;
 }
 
 .breadcrumb a:hover {
     text-decoration: none;
-} 
+}
+
+
+header nav [aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 2px;
+}
+
+.post-toc, .comments, .post-neighbors {
+    margin-block: 1.25rem;
+}
+
+.post-neighbors {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+}
+
+summary, .search-more, .copy-button {
+    cursor: pointer;
+}
+
+.search-status:empty, .search-results:empty {
+    display: none;
+}
+
+.code-tools {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1em;
+}
+
+.code-tools + pre {
+    margin-top: 0.25em;
+}
+
+@media print {
+    body {
+        background: white;
+        color: black;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    header, footer, .skip-link, .breadcrumb, .comments, .post-neighbors, .post-toc,
+    .code-tools, .back-to-top, .pagination, .search-form, .search-more {
+        display: none;
+    }
+
+    pre, pre code {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        overflow: visible;
+    }
+
+    .post-body table {
+        display: table;
+        table-layout: fixed;
+        width: 100%;
+    }
+
+    h1, h2, h3 {
+        break-after: avoid;
+    }
+}
